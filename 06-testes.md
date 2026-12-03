@@ -64,6 +64,21 @@ Os três testes (IP, apelido e FQDN) chegaram ao mesmo destino, `192.168.26.53`,
 
 ![Ping por IP, apelido e FQDN entre PCs](imagens/g3-pc1-vm1_ping_entre_pcs.jpg)
 
+### Fase 2 — do PC4 para o PC2
+
+```
+administrador@g3-pc4-vm2:~$ ping -c 3 g3-pc2-vm1
+PING g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51) 56(84) bytes of data.
+64 bytes from g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51): icmp_seq=1 ttl=64 time=3.63 ms
+64 bytes from g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51): icmp_seq=2 ttl=64 time=2.30 ms
+64 bytes from g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51): icmp_seq=3 ttl=64 time=2.29 ms
+
+--- g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+```
+
+![Ping do PC4 para o PC2](imagens/g3-pc4-vm2_ping_pc2.jpg)
+
 ## 2. SSH com o usuário de cada integrante
 
 ### Fase 1 — Luan (g3-pc1-vm1 → g3-pc3-vm1)
@@ -114,14 +129,14 @@ antonio.victor@g3-pc2-vm2:~$
 
 ### Fase 2 — entre PCs diferentes
 
-Todos os acessos partiram da `g3-pc1-vm1` (192.168.26.49, PC1) para VMs em outro computador. Em cada sessão foram rodados `hostname` e `w`.
+Os acessos de Luan, Lucas e Amanda partiram da `g3-pc1-vm1` (192.168.26.49, PC1); o de Antônio partiu da `g3-pc4-vm2` (192.168.26.56, PC4). Todos foram para VMs em outro computador. Em cada sessão foram rodados `hostname` e `w`.
 
 | Integrante | Destino | `hostname` remoto | `w` (sessão SSH) |
 |:--|:--|:--|:--|
 | Luan | g3-pc2-vm1 (192.168.26.51) | g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab | `luan.hon pts/0 192.168.26.49` |
 | Lucas | g3-pc2-vm2 (192.168.26.52) | g3-pc2-vm2.grupo3.bsi-26-2.maceio.lab | `lucas.ho pts/0 192.168.26.49` |
 | Amanda | g3-pc3-vm1 (192.168.26.53) | g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab | `amanda.c pts/0 192.168.26.49` |
-| Antônio | PREENCHER (VM do PC4) | PREENCHER | PREENCHER |
+| Antônio | g3-pc2-vm2 (192.168.26.52), a partir da g3-pc4-vm2 | g3-pc2-vm2.grupo3.bsi-26-2.maceio.lab | `antonio. pts/0 192.168.26.56` |
 
 Exemplo (Luan):
 
@@ -148,7 +163,7 @@ Durante este teste, o hostname da `g3-pc2-vm1` estava com erro de digitação (`
 
 ![SSH da amanda.cauponi](imagens/g3-pc1-vm1_ssh_amanda.jpg)
 
-<!-- Incluir o SSH do antonio.victor para uma VM do PC4 -->
+![SSH do antonio.victor, do PC4 para o PC2](imagens/g3-pc4-vm2_ssh_antonio.jpg)
 
 ## 3. Resolução de nomes
 
@@ -226,17 +241,33 @@ Com as VMs dos PC1, PC2 e PC3 ligadas e o PC4 ausente. As 4 falhas de cada VM s�
 
 ### Resultado final (8 VMs ligadas nos 4 PCs)
 
-As saídas completas estão em [validacao/](validacao/).
+Com as 8 VMs ligadas, 2 em cada PC, todas em Placa em Ponte na placa cabeada, o script passou em todas as verificações de todas as VMs: **Falhou: 0** e **Avisos: 0**. Cada VM confirmou o próprio IP e máscara, o Netplan, o hostname (FQDN), as 8 linhas do `/etc/hosts`, a resolução dos 16 nomes, os 5 usuários, o serviço SSH, e o ping e a porta 22 das outras 7 VMs.
 
-| VM | Passou | Falhou | Avisos | Arquivo |
-|:--|:--:|:--:|:--:|:--|
-| g3-pc1-vm1 | | | | [validacao-g3-pc1-vm1.txt](validacao/validacao-g3-pc1-vm1.txt) |
-| g3-pc1-vm2 | | | | [validacao-g3-pc1-vm2.txt](validacao/validacao-g3-pc1-vm2.txt) |
-| g3-pc2-vm1 | | | | [validacao-g3-pc2-vm1.txt](validacao/validacao-g3-pc2-vm1.txt) |
-| g3-pc2-vm2 | | | | [validacao-g3-pc2-vm2.txt](validacao/validacao-g3-pc2-vm2.txt) |
-| g3-pc3-vm1 | | | | [validacao-g3-pc3-vm1.txt](validacao/validacao-g3-pc3-vm1.txt) |
-| g3-pc3-vm2 | | | | [validacao-g3-pc3-vm2.txt](validacao/validacao-g3-pc3-vm2.txt) |
-| g3-pc4-vm1 | | | | [validacao-g3-pc4-vm1.txt](validacao/validacao-g3-pc4-vm1.txt) |
-| g3-pc4-vm2 | | | | [validacao-g3-pc4-vm2.txt](validacao/validacao-g3-pc4-vm2.txt) |
+| VM | IP | Passou | Falhou | Avisos | Aproveitamento |
+|:--|:--|:--:|:--:|:--:|:--:|
+| g3-pc1-vm1 | 192.168.26.49 | 64 | 0 | 0 | 100% |
+| g3-pc1-vm2 | 192.168.26.50 | 64 | 0 | 0 | 100% |
+| g3-pc2-vm1 | 192.168.26.51 | 64 | 0 | 0 | 100% |
+| g3-pc2-vm2 | 192.168.26.52 | 64 | 0 | 0 | 100% |
+| g3-pc3-vm1 | 192.168.26.53 | 64 | 0 | 0 | 100% |
+| g3-pc3-vm2 | 192.168.26.54 | 64 | 0 | 0 | 100% |
+| g3-pc4-vm1 | 192.168.26.55 | 64 | 0 | 0 | 100% |
+| g3-pc4-vm2 | 192.168.26.56 | 64 | 0 | 0 | 100% |
 
-Resultado esperado: **Falhou: 0** em todas.
+Resultado em todas: **"VM configurada corretamente"**.
+
+![Validação final g3-pc1-vm1](imagens/g3-pc1-vm1_validacao_final.jpg)
+
+![Validação final g3-pc1-vm2](imagens/g3-pc1-vm2_validacao_final.jpg)
+
+![Validação final g3-pc2-vm1](imagens/g3-pc2-vm1_validacao_final.jpg)
+
+![Validação final g3-pc2-vm2](imagens/g3-pc2-vm2_validacao_final.jpg)
+
+![Validação final g3-pc3-vm1](imagens/g3-pc3-vm1_validacao_final.jpg)
+
+![Validação final g3-pc3-vm2](imagens/g3-pc3-vm2_validacao_final.jpg)
+
+![Validação final g3-pc4-vm1](imagens/g3-pc4-vm1_validacao_final.jpg)
+
+![Validação final g3-pc4-vm2](imagens/g3-pc4-vm2_validacao_final.jpg)

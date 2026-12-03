@@ -22,10 +22,4 @@
 | `g3-pc4-vm1_validacao_config.jpg` | Configuração do script | 06 |
 | `g3-pc4-vm1_preteste.jpg` | Pré-teste do script (50/14/0) | 06 |
 
-## Faltam (quando o PC4 estiver disponível)
-
-| Arquivo | O que mostrar | Usado em |
-|:--|:--|:--|
-| `pc4_virtualbox_bridge_vm1.jpg` e `_vm2.jpg` | Adaptador 1 em Bridge no PC4 (placa e MAC) | 02 e 04 |
-| `g3-pcX-vmY_ssh_antonio_pc4.jpg` | SSH do antonio.victor para uma VM do PC4, com `hostname` e `w` | 06 |
-| `g3-pcX-vmY_validacao.jpg` (8 fotos) | Resumo final do script nas 8 VMs, com Falhou: 0 | 06 |
+Todas as capturas exigidas pelo enunciado estão incluídas, inclusive as do PC4 e o resultado final do script nas 8 VMs.

@@ -65,8 +65,8 @@ Endereços MAC do Adaptador 1 de cada VM (todos diferentes):
 | G3-PC2-VM2 | 08:00:27:CB:61:F6 |
 | G3-PC3-VM1 | 08:00:27:3A:F5:FD |
 | G3-PC3-VM2 | 08:00:27:40:78:46 |
-| G3-PC4-VM1 | 08:00:27:7C:AB:AA |
-| G3-PC4-VM2 | PREENCHER |
+| G3-PC4-VM1 | 08:00:27:64:B4:FC |
+| G3-PC4-VM2 | 08:00:27:32:A0:34 |
 
 ![Geração de novo MAC no Adaptador 1](imagens/pc4_virtualbox_mac.jpg)
 
@@ -90,9 +90,41 @@ Comandos aplicados na `g3-pc3-vm1`:
 
 ![Configuração da g3-pc3-vm1](imagens/g3-pc3-vm1_config.jpg)
 
-## 5. Distribuição nos PCs
+## 5. Recriação das VMs do PC4
 
-<!-- Atualizar quando as VMs forem copiadas para os outros PCs -->
+As VMs originais do PC4 foram apagadas do computador antes da etapa final. As duas foram recriadas a partir da `G3-PC1-VM1`, que já estava configurada:
+
+1. Exportação da `G3-PC1-VM1` (*Arquivo → Exportar Appliance*) e importação duas vezes no PC4, como `G3-PC4-VM1` e `G3-PC4-VM2`.
+2. No VirtualBox: Placa em modo Bridge na placa cabeada do PC4 e endereço MAC novo em cada uma.
+3. Dentro de cada VM, nova identidade (exemplo da `G3-PC4-VM1`):
+
+```bash
+sudo hostnamectl set-hostname g3-pc4-vm1.grupo3.bsi-26-2.maceio.lab
+sudo sed -i '/^127.0.1.1/s/pc1-vm1/pc4-vm1/g' /etc/hosts
+sudo sed -i 's/192.168.26.49/192.168.26.55/' /etc/netplan/00-installer-config.yaml
+sudo rm /etc/ssh/ssh_host_*                  # chaves SSH herdadas
+sudo dpkg-reconfigure openssh-server         # chaves SSH novas
+sudo rm -f /etc/machine-id /var/lib/dbus/machine-id
+sudo systemd-machine-id-setup                # machine-id novo
+sudo systemctl enable --now ssh
+sudo reboot
+```
+
+Na `G3-PC4-VM2`, os mesmos comandos com `pc4-vm2` e `192.168.26.56`.
+
+![Recriação da g3-pc4-vm1](imagens/g3-pc4-vm1_recriacao.jpg)
+
+![Conferência da g3-pc4-vm1](imagens/g3-pc4-vm1_recriacao_conferencia.jpg)
+
+![IP e SSH da g3-pc4-vm1](imagens/g3-pc4-vm1_ip_addr.jpg)
+
+![Recriação da g3-pc4-vm2](imagens/g3-pc4-vm2_recriacao.jpg)
+
+![Conferência da g3-pc4-vm2](imagens/g3-pc4-vm2_recriacao_conferencia.jpg)
+
+![IP e SSH da g3-pc4-vm2](imagens/g3-pc4-vm2_ip_addr.jpg)
+
+## 6. Distribuição nos PCs
 
 | PC do laboratório | VMs |
 |:--|:--|

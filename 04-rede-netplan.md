@@ -11,9 +11,9 @@ No modo Bridge, a placa virtual da VM fica ligada à placa física do PC, e a VM
 | PC1 | Realtek PCIe GbE Family Controller |
 | PC2 | Realtek PCIe GbE Family Controller |
 | PC3 | Realtek PCIe GbE Family Controller |
-| PC4 | PREENCHER |
+| PC4 | Realtek PCIe GbE Family Controller |
 
-As 6 VMs abaixo estão com o Adaptador 1 em **Placa em modo Bridge**, ligado à placa cabeada Realtek, com MAC próprio:
+As 8 VMs abaixo estão com o Adaptador 1 em **Placa em modo Bridge**, ligado à placa cabeada Realtek, com MAC próprio:
 
 ![G3-PC1-VM1 em Bridge](imagens/pc1_virtualbox_bridge_vm1.jpg)
 
@@ -27,7 +27,9 @@ As 6 VMs abaixo estão com o Adaptador 1 em **Placa em modo Bridge**, ligado à 
 
 ![G3-PC3-VM2 em Bridge](imagens/pc3_virtualbox_bridge_vm2.jpg)
 
-<!-- Incluir imagens/pc4_virtualbox_bridge_vm1.jpg e _vm2.jpg -->
+![G3-PC4-VM1 em Bridge](imagens/pc4_virtualbox_bridge_vm1.jpg)
+
+![G3-PC4-VM2 em Bridge](imagens/pc4_virtualbox_bridge_vm2.jpg)
 
 ## 2. Arquivo Netplan
 
