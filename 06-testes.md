@@ -1,0 +1,242 @@
+# 06 — Testes
+
+Os testes foram feitos em duas fases:
+
+1. **Teste no PC4**, com as 8 VMs ligadas no mesmo computador, em Placa em Ponte. Esta fase conferiu nomes, IPs, usuários e SSH antes da distribuição.
+2. **Teste final entre PCs**, com 2 VMs em cada um dos 4 PCs do laboratório, como pede o enunciado.
+
+## 1. Ping (IP, apelido e FQDN)
+
+### Fase 1 — pelo apelido, da g3-pc1-vm1 para a g3-pc4-vm2
+
+```
+administrador@g3-pc1-vm1:~$ ping -c 2 g3-pc4-vm2
+PING g3-pc4-vm2.grupo3.bsi-26-2.maceio.lab (192.168.26.56) 56(84) bytes of data.
+64 bytes from g3-pc4-vm2.grupo3.bsi-26-2.maceio.lab (192.168.26.56): icmp_seq=1 ttl=64 time=1.93 ms
+64 bytes from g3-pc4-vm2.grupo3.bsi-26-2.maceio.lab (192.168.26.56): icmp_seq=2 ttl=64 time=0.816 ms
+
+--- g3-pc4-vm2.grupo3.bsi-26-2.maceio.lab ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.816/1.372/1.928/0.556 ms
+```
+
+O apelido `g3-pc4-vm2` foi resolvido pelo `/etc/hosts` para o FQDN e para o IP `192.168.26.56`, sem perda de pacotes.
+
+![Ping e SSH a partir da g3-pc1-vm1](imagens/g3-pc1-vm1_ping_ssh.jpg)
+
+### Fase 2 — entre PCs diferentes (IP, apelido e FQDN)
+
+Da `g3-pc1-vm1` (PC1) para a `g3-pc3-vm1` (outro computador):
+
+```
+administrador@g3-pc1-vm1:~$ ping -c 3 192.168.26.53
+PING 192.168.26.53 (192.168.26.53) 56(84) bytes of data.
+64 bytes from 192.168.26.53: icmp_seq=1 ttl=64 time=1.83 ms
+64 bytes from 192.168.26.53: icmp_seq=2 ttl=64 time=1.26 ms
+64 bytes from 192.168.26.53: icmp_seq=3 ttl=64 time=1.89 ms
+
+--- 192.168.26.53 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 1.261/1.660/1.887/0.283 ms
+
+administrador@g3-pc1-vm1:~$ ping -c 3 g3-pc3-vm1
+PING g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.53) 56(84) bytes of data.
+64 bytes from g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.53): icmp_seq=1 ttl=64 time=2.05 ms
+64 bytes from g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.53): icmp_seq=2 ttl=64 time=1.27 ms
+64 bytes from g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.53): icmp_seq=3 ttl=64 time=0.986 ms
+
+--- g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 0.986/1.437/2.052/0.450 ms
+
+administrador@g3-pc1-vm1:~$ ping -c 3 g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab
+PING g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.53) 56(84) bytes of data.
+64 bytes from g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.53): icmp_seq=1 ttl=64 time=1.78 ms
+64 bytes from g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.53): icmp_seq=2 ttl=64 time=0.922 ms
+64 bytes from g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.53): icmp_seq=3 ttl=64 time=1.42 ms
+
+--- g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 0.922/1.375/1.783/0.353 ms
+```
+
+Os três testes (IP, apelido e FQDN) chegaram ao mesmo destino, `192.168.26.53`, com 0% de perda. O tempo de 1 a 2 ms é compatível com uma rede local passando pelo switch do laboratório, e o `ttl=64` mostra que não houve roteador no caminho (mesma sub-rede, sem gateway).
+
+![Ping por IP, apelido e FQDN entre PCs](imagens/g3-pc1-vm1_ping_entre_pcs.jpg)
+
+## 2. SSH com o usuário de cada integrante
+
+### Fase 1 — Luan (g3-pc1-vm1 → g3-pc3-vm1)
+
+```
+administrador@g3-pc1-vm1:~$ ssh luan.honorio@g3-pc3-vm1
+The authenticity of host 'g3-pc3-vm1 (192.168.26.53)' can't be established.
+ED25519 key fingerprint is: SHA256:UieD/VQD/fj8D6uusQtGxu/jkhiUCAhYPJROXLMMKqU
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'g3-pc3-vm1' (ED25519) to the list of known hosts.
+luan.honorio@g3-pc3-vm1's password:
+Welcome to Ubuntu 26.04 LTS (GNU/Linux 7.0.0-14-generic x86_64)
+...
+luan.honorio@g3-pc3-vm1:~$ hostname
+g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab
+luan.honorio@g3-pc3-vm1:~$ w
+ 04:49:23 up 8 min,  2 users,  load average: 0.02, 0.27, 0.20
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+luan.hon pts/0    192.168.26.49    04:48    2.00s  0.04s  0.01s w
+administ tty1     -                04:44    4:58   0.03s  0.03s -bash
+luan.honorio@g3-pc3-vm1:~$ exit
+logout
+Connection to g3-pc3-vm1 closed.
+```
+
+- `hostname` confirma que a sessão está na VM remota (`g3-pc3-vm1`).
+- No `w`, a linha `pts/0` é a sessão SSH, vinda de `192.168.26.49` (`g3-pc1-vm1`). A linha `tty1` é o login local no console da VM.
+- A pergunta `yes/no` aparece só no primeiro acesso: o cliente guarda a chave do servidor em `~/.ssh/known_hosts`.
+
+![hostname e w na sessão SSH](imagens/g3-pc1-vm1_ssh_w.jpg)
+
+### Fase 1 — Antônio (g3-pc1-vm1 → g3-pc2-vm2)
+
+```
+administrador@g3-pc1-vm1:~$ ssh antonio.victor@g3-pc2-vm2
+The authenticity of host 'g3-pc2-vm2 (192.168.26.52)' can't be established.
+ED25519 key fingerprint is: SHA256:yxOWxTjxMP7RJOnK51e5A09euhTHXNC6Hrqn0tAAAIo
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'g3-pc2-vm2' (ED25519) to the list of known hosts.
+antonio.victor@g3-pc2-vm2's password:
+Welcome to Ubuntu 26.04 LTS (GNU/Linux 7.0.0-14-generic x86_64)
+...
+antonio.victor@g3-pc2-vm2:~$
+```
+
+![SSH do antonio.victor para a g3-pc2-vm2](imagens/g3-pc1-vm1_ssh_antonio.jpg)
+
+### Fase 2 — entre PCs diferentes
+
+Todos os acessos partiram da `g3-pc1-vm1` (192.168.26.49, PC1) para VMs em outro computador. Em cada sessão foram rodados `hostname` e `w`.
+
+| Integrante | Destino | `hostname` remoto | `w` (sessão SSH) |
+|:--|:--|:--|:--|
+| Luan | g3-pc2-vm1 (192.168.26.51) | g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab | `luan.hon pts/0 192.168.26.49` |
+| Lucas | g3-pc2-vm2 (192.168.26.52) | g3-pc2-vm2.grupo3.bsi-26-2.maceio.lab | `lucas.ho pts/0 192.168.26.49` |
+| Amanda | g3-pc3-vm1 (192.168.26.53) | g3-pc3-vm1.grupo3.bsi-26-2.maceio.lab | `amanda.c pts/0 192.168.26.49` |
+| Antônio | PREENCHER (VM do PC4) | PREENCHER | PREENCHER |
+
+Exemplo (Luan):
+
+```
+administrador@g3-pc1-vm1:~$ ssh luan.honorio@g3-pc2-vm1
+luan.honorio@g3-pc2-vm1's password:
+Welcome to Ubuntu 26.04 LTS (GNU/Linux 7.0.0-14-generic x86_64)
+...
+luan.honorio@g3-pc2-vm1:~$ hostname
+g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab
+luan.honorio@g3-pc2-vm1:~$ w
+ 22:50:50 up 20 min,  2 users,  load average: 0.00, 0.00, 0.00
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+luan.hon pts/0    192.168.26.49    22:50    2.00s  0.01s  ?     w
+administ tty1     -                22:42    42.00s 0.05s  0.05s -bash
+luan.honorio@g3-pc2-vm1:~$ exit
+```
+
+Durante este teste, o hostname da `g3-pc2-vm1` estava com erro de digitação (`bsi-26-02`). Ele foi corrigido com `hostnamectl`, usando o nome da linha `127.0.1.1` do `/etc/hosts`, e o acesso foi refeito.
+
+![SSH do luan.honorio](imagens/g3-pc1-vm1_ssh_luan.jpg)
+
+![SSH do lucas.honorio](imagens/g3-pc1-vm1_ssh_lucas.jpg)
+
+![SSH da amanda.cauponi](imagens/g3-pc1-vm1_ssh_amanda.jpg)
+
+<!-- Incluir o SSH do antonio.victor para uma VM do PC4 -->
+
+## 3. Resolução de nomes
+
+Na `g3-pc1-vm1`, consultando a `g3-pc3-vm2` pelo apelido e pelo FQDN:
+
+```
+administrador@g3-pc1-vm1:~$ getent hosts g3-pc3-vm2
+192.168.26.54   g3-pc3-vm2.grupo3.bsi-26-2.maceio.lab g3-pc3-vm2
+administrador@g3-pc1-vm1:~$ getent hosts g3-pc3-vm2.grupo3.bsi-26-2.maceio.lab
+192.168.26.54   g3-pc3-vm2.grupo3.bsi-26-2.maceio.lab g3-pc3-vm2
+```
+
+Os dois nomes resolvem para `192.168.26.54` sem servidor DNS: o `getent` consulta o `/etc/hosts` local, na mesma ordem de busca usada pelo `ping` e pelo `ssh`. O script de validação repete essa verificação para os 8 apelidos e os 8 FQDN em cada VM.
+
+![getent hosts na g3-pc1-vm1](imagens/g3-pc1-vm1_getent.jpg)
+
+## 4. Script de validação
+
+Seção de configuração do script, igual nas 8 VMs:
+
+```bash
+GRUPO=3
+TURMA="bsi-26-2"
+USUARIOS=( "luan.honorio" "lucas.honorio" "amanda.cauponi" "antonio.victor" )
+ADMIN="administrador"
+IFACE="enp0s3"
+```
+
+![Configuração do validacao-pf.sh](imagens/g3-pc4-vm1_validacao_config.jpg)
+
+Execução em cada VM:
+
+```bash
+sudo bash validacao-pf.sh | tee validacao-$(hostname -s).txt
+```
+
+### Pré-teste na VM base
+
+Antes da clonagem, o script rodou na `g3-pc4-vm1` sozinha:
+
+```
+RESUMO - g3-pc4-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.55)
+  Passou: 50   Falhou: 14   Avisos: 0
+  Aproveitamento: 78%
+```
+
+As 14 falhas foram todas da seção 6 (ping e porta 22 para as outras 7 VMs, que ainda não existiam). Rede, hostname, `/etc/hosts`, usuários e SSH passaram.
+
+![Pré-teste da VM base](imagens/g3-pc4-vm1_preteste.jpg)
+
+### Teste parcial (6 VMs, sem o PC4)
+
+Com as VMs dos PC1, PC2 e PC3 ligadas e o PC4 ausente. As 4 falhas de cada VM são o ping e a porta 22 da `g3-pc4-vm1` e da `g3-pc4-vm2`, que estavam desligadas. Todas as outras verificações (rede, Netplan, hostname, `/etc/hosts`, resolução de nomes, usuários, SSH e conectividade com as VMs ligadas) passaram.
+
+| VM | Passou | Falhou | Avisos | Observação |
+|:--|:--:|:--:|:--:|:--|
+| g3-pc1-vm1 | 60 | 4 | 0 | falhas só do PC4 |
+| g3-pc1-vm2 | 60 | 4 | 0 | falhas só do PC4 |
+| g3-pc2-vm1 | 60 | 4 | 0 | falhas só do PC4 |
+| g3-pc2-vm2 | 60 | 4 | 0 | falhas só do PC4 |
+| g3-pc3-vm1 | 60 | 4 | 0 | falhas só do PC4 |
+| g3-pc3-vm2 | 60 | 4 | 0 | falhas só do PC4 (hostname corrigido antes desta execução) |
+
+![Validação parcial g3-pc1-vm1](imagens/g3-pc1-vm1_validacao_parcial.jpg)
+
+![Validação parcial g3-pc1-vm2](imagens/g3-pc1-vm2_validacao_parcial.jpg)
+
+![Validação parcial g3-pc2-vm1](imagens/g3-pc2-vm1_validacao_parcial.jpg)
+
+![Validação parcial g3-pc2-vm2](imagens/g3-pc2-vm2_validacao_parcial.jpg)
+
+![Validação parcial g3-pc3-vm1](imagens/g3-pc3-vm1_validacao_parcial.jpg)
+
+![Validação parcial g3-pc3-vm2](imagens/g3-pc3-vm2_validacao_parcial.jpg)
+
+### Resultado final (8 VMs ligadas nos 4 PCs)
+
+As saídas completas estão em [validacao/](validacao/).
+
+| VM | Passou | Falhou | Avisos | Arquivo |
+|:--|:--:|:--:|:--:|:--|
+| g3-pc1-vm1 | | | | [validacao-g3-pc1-vm1.txt](validacao/validacao-g3-pc1-vm1.txt) |
+| g3-pc1-vm2 | | | | [validacao-g3-pc1-vm2.txt](validacao/validacao-g3-pc1-vm2.txt) |
+| g3-pc2-vm1 | | | | [validacao-g3-pc2-vm1.txt](validacao/validacao-g3-pc2-vm1.txt) |
+| g3-pc2-vm2 | | | | [validacao-g3-pc2-vm2.txt](validacao/validacao-g3-pc2-vm2.txt) |
+| g3-pc3-vm1 | | | | [validacao-g3-pc3-vm1.txt](validacao/validacao-g3-pc3-vm1.txt) |
+| g3-pc3-vm2 | | | | [validacao-g3-pc3-vm2.txt](validacao/validacao-g3-pc3-vm2.txt) |
+| g3-pc4-vm1 | | | | [validacao-g3-pc4-vm1.txt](validacao/validacao-g3-pc4-vm1.txt) |
+| g3-pc4-vm2 | | | | [validacao-g3-pc4-vm2.txt](validacao/validacao-g3-pc4-vm2.txt) |
+
+Resultado esperado: **Falhou: 0** em todas.
