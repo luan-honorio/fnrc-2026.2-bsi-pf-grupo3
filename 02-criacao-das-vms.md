@@ -21,11 +21,9 @@
 
 Em vez de instalar o Ubuntu 8 vezes, o grupo preparou **uma VM base** (`G3-PC4-VM1`) e gerou as outras 7 a partir dela, como sugere o Roteiro 07.
 
-A VM base foi reaproveitada de uma instalação existente do laboratório e **reconfigurada para o Grupo 3**:
+A VM base foi preparada para o Grupo 3 antes da clonagem:
 
-1. Acesso administrativo recuperado pelo modo de recuperação do GRUB (*recovery mode → root*), com `mount -o remount,rw /` e `passwd administrador`.
-2. Remoção dos usuários antigos com `deluser --remove-home` e conferência de arquivos órfãos com `sudo find / -xdev -nouser` (nenhum resultado).
-3. Atualização dos pacotes e instalação dos utilitários, ainda em NAT:
+1. Atualização dos pacotes e instalação dos utilitários, ainda em NAT:
 
    ```bash
    sudo apt update
@@ -33,9 +31,9 @@ A VM base foi reaproveitada de uma instalação existente do laboratório e **re
    wget https://raw.githubusercontent.com/alaelson/fnrc_bsi_2026.2/main/projeto-final/validacao-pf.sh
    ```
 
-4. Criação dos usuários do grupo ([03-usuarios.md](03-usuarios.md)), ajuste do `/etc/hosts` ([05-hostname-e-hosts.md](05-hostname-e-hosts.md)) e do Netplan ([04-rede-netplan.md](04-rede-netplan.md)).
-5. Edição do script de validação com `GRUPO=3`, `TURMA="bsi-26-2"` e os usuários do grupo.
-6. Limpeza antes de clonar:
+2. Criação dos usuários do grupo ([03-usuarios.md](03-usuarios.md)), ajuste do `/etc/hosts` ([05-hostname-e-hosts.md](05-hostname-e-hosts.md)) e do Netplan ([04-rede-netplan.md](04-rede-netplan.md)).
+3. Edição do script de validação com `GRUPO=3`, `TURMA="bsi-26-2"` e os usuários do grupo.
+4. Limpeza antes de clonar:
 
    ```bash
    sudo rm -rf ~/.ssh /root/.ssh

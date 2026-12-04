@@ -79,6 +79,173 @@ PING g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51) 56(84) bytes of data.
 
 ![Ping do PC4 para o PC2](imagens/g3-pc4-vm2_ping_pc2.jpg)
 
+### Fase 2 — ping por IP entre os PCs
+
+Pings feitos com os usuários dos integrantes, a partir das 8 VMs (PC1, PC2, PC3 e PC4), para as VMs dos outros PCs. O `ping` rodou sem `-c` e foi encerrado com Ctrl+C; a estatística final mostra quantos pacotes foram enviados e recebidos.
+
+| Origem | Destino | Enviados / recebidos | Perda |
+|:--|:--|:--:|:--:|
+| g3-pc1-vm1 (.49) | g3-pc1-vm2 (.50) | 485 / 485 | 0% |
+| g3-pc1-vm1 (.49) | g3-pc3-vm1 (.53) | 18 / 18 | 0% |
+| g3-pc1-vm1 (.49) | g3-pc3-vm2 (.54) | 102 / 102 | 0% |
+| g3-pc1-vm1 (.49) | g3-pc2-vm1 (.51) | respondendo (captura antes do Ctrl+C) | — |
+| g3-pc1-vm2 (.50) | g3-pc1-vm1 (.49) | 1247 / 1247 | 0% |
+| g3-pc1-vm2 (.50) | g3-pc3-vm1 (.53) | 51 / 51 | 0% |
+| g3-pc1-vm2 (.50) | g3-pc3-vm2 (.54) | 96 / 96 | 0% |
+| g3-pc1-vm2 (.50) | g3-pc2-vm1 (.51) | respondendo (captura antes do Ctrl+C) | — |
+| g3-pc2-vm1 (.51) | g3-pc3-vm1 (.53) | 3 / 3 | 0% |
+| g3-pc2-vm1 (.51) | g3-pc3-vm2 (.54) | 7 / 7 | 0% |
+| g3-pc2-vm1 (.51) | g3-pc1-vm1 (.49) | 11 / 11 | 0% |
+| g3-pc2-vm1 (.51) | g3-pc1-vm2 (.50) | 8 / 8 | 0% |
+| g3-pc2-vm1 (.51) | g3-pc4-vm1 (.55) | 8 / 8 | 0% |
+| g3-pc2-vm1 (.51) | g3-pc4-vm2 (.56) | 10 / 10 | 0% |
+| g3-pc2-vm1 (.51) | g3-pc2-vm2 (.52) | respondendo (captura antes do Ctrl+C) | — |
+| g3-pc2-vm2 (.52) | g3-pc2-vm1 (.51) | 11 / 11 | 0% |
+| g3-pc2-vm2 (.52) | g3-pc3-vm1 (.53) | 8 / 8 | 0% |
+| g3-pc2-vm2 (.52) | g3-pc3-vm2 (.54) | 12 / 12 | 0% |
+| g3-pc2-vm2 (.52) | g3-pc4-vm1 (.55) | 7 / 7 | 0% |
+| g3-pc2-vm2 (.52) | g3-pc4-vm2 (.56) | 9 / 9 | 0% |
+| g3-pc2-vm2 (.52) | g3-pc1-vm1 (.49) | 7 / 7 | 0% |
+| g3-pc2-vm2 (.52) | g3-pc1-vm2 (.50) | respondendo (captura antes do Ctrl+C) | — |
+| g3-pc3-vm1 (.53) | g3-pc3-vm2 (.54) | 10 / 10 | 0% |
+| g3-pc3-vm1 (.53) | g3-pc2-vm1 (.51) | 9 / 9 | 0% |
+| g3-pc3-vm1 (.53) | g3-pc2-vm2 (.52) | 10 / 10 | 0% |
+| g3-pc3-vm1 (.53) | g3-pc4-vm1 (.55) | 9 / 9 | 0% |
+| g3-pc3-vm1 (.53) | g3-pc4-vm2 (.56) | 15 / 9 | 40% (ver nota) |
+| g3-pc3-vm1 (.53) | g3-pc1-vm1 (.49) | 9 / 9 | 0% |
+| g3-pc3-vm1 (.53) | g3-pc1-vm2 (.50) | respondendo (captura antes do Ctrl+C) | — |
+| g3-pc3-vm2 (.54) | g3-pc2-vm1 (.51) | 26 / 20 | 23% (ver nota) |
+| g3-pc3-vm2 (.54) | g3-pc2-vm2 (.52) | 12 / 12 | 0% |
+| g3-pc3-vm2 (.54) | g3-pc4-vm1 (.55) | 7 / 7 | 0% |
+| g3-pc3-vm2 (.54) | g3-pc4-vm2 (.56) | 6 / 6 | 0% |
+| g3-pc3-vm2 (.54) | g3-pc1-vm1 (.49) | 8 / 8 | 0% |
+| g3-pc3-vm2 (.54) | g3-pc1-vm2 (.50) | respondendo (captura antes do Ctrl+C) | — |
+| g3-pc4-vm1 (.55) | g3-pc1-vm2 (.50) | 34 / 34 | 0% |
+| g3-pc4-vm1 (.55) | g3-pc1-vm1 (.49) | 15 / 15 | 0% |
+| g3-pc4-vm1 (.55) | g3-pc3-vm2 (.54) | 28 / 28 | 0% |
+| g3-pc4-vm1 (.55) | g3-pc3-vm1 (.53) | respondendo (captura antes do Ctrl+C) | — |
+| g3-pc4-vm1 (.55) | g3-pc2-vm2 (.52) | 18 / 18 | 0% |
+| g3-pc4-vm1 (.55) | g3-pc2-vm1 (.51) | respondendo (captura antes do Ctrl+C) | — |
+| g3-pc4-vm2 (.56) | g3-pc1-vm2 (.50) | 22 / 22 | 0% |
+| g3-pc4-vm2 (.56) | g3-pc1-vm1 (.49) | 10 / 10 | 0% |
+| g3-pc4-vm2 (.56) | g3-pc3-vm2 (.54) | 9 / 9 | 0% |
+| g3-pc4-vm2 (.56) | g3-pc3-vm1 (.53) | 8 / 8 | 0% |
+| g3-pc4-vm2 (.56) | g3-pc2-vm2 (.52) | 11 / 11 | 0% |
+| g3-pc4-vm2 (.56) | g3-pc2-vm1 (.51) | respondendo (captura antes do Ctrl+C) | — |
+
+**Nota sobre as perdas de 23% e 40%:** em dois pares (`g3-pc3-vm2` → `g3-pc2-vm1` e `g3-pc3-vm1` → `g3-pc4-vm2`) as respostas só começam no `icmp_seq=7`: os 6 primeiros pacotes se perderam no início e todos os seguintes voltaram (20 de 20 e 9 de 9). A perda ficou concentrada no começo do teste, enquanto a VM de destino ainda respondia ao ARP ou terminava de subir a interface, e não se repetiu ao longo dele. Nos demais pares não houve perda, e o script de validação, rodado depois com todas as VMs estáveis, registrou o ping das 8 VMs para as outras 7 sem falhas.
+
+Nas capturas, o `ip a` e o prompt mostram a VM e o usuário de origem confirma o IP da VM e todas as respostas têm `ttl=64` (mesma sub-rede, sem roteador). A conectividade completa de cada VM com as outras 7 também é verificada pelo script de validação (seção 4), com ping e porta 22, nas 8 VMs.
+
+![Pings por IP a partir da g3-pc1-vm1 (1)](imagens/g3-pc1-vm1_ping_ip_1.jpg)
+
+![Pings por IP a partir da g3-pc1-vm1 (2)](imagens/g3-pc1-vm1_ping_ip_2.jpg)
+
+![Pings por IP a partir da g3-pc1-vm1 (3)](imagens/g3-pc1-vm1_ping_ip_3.jpg)
+
+![Pings por IP a partir da g3-pc1-vm1 (4)](imagens/g3-pc1-vm1_ping_ip_4.jpg)
+
+![Pings por IP a partir da g3-pc1-vm2 (1)](imagens/g3-pc1-vm2_ping_ip_1.jpg)
+
+![Pings por IP a partir da g3-pc1-vm2 (2)](imagens/g3-pc1-vm2_ping_ip_2.jpg)
+
+![Pings por IP a partir da g3-pc1-vm2 (3)](imagens/g3-pc1-vm2_ping_ip_3.jpg)
+
+![Pings por IP a partir da g3-pc1-vm2 (4)](imagens/g3-pc1-vm2_ping_ip_4.jpg)
+
+![Pings por IP a partir da g3-pc4-vm1 (1)](imagens/g3-pc4-vm1_ping_ip_1.jpg)
+
+![Pings por IP a partir da g3-pc4-vm1 (2)](imagens/g3-pc4-vm1_ping_ip_2.jpg)
+
+![Pings por IP a partir da g3-pc4-vm1 (3)](imagens/g3-pc4-vm1_ping_ip_3.jpg)
+
+![Pings por IP a partir da g3-pc4-vm1 (4)](imagens/g3-pc4-vm1_ping_ip_4.jpg)
+
+![Pings por IP a partir da g3-pc4-vm1 (5)](imagens/g3-pc4-vm1_ping_ip_5.jpg)
+
+![Pings por IP a partir da g3-pc4-vm2 (1)](imagens/g3-pc4-vm2_ping_ip_1.jpg)
+
+![Pings por IP a partir da g3-pc4-vm2 (2)](imagens/g3-pc4-vm2_ping_ip_2.jpg)
+
+![Pings por IP a partir da g3-pc4-vm2 (3)](imagens/g3-pc4-vm2_ping_ip_3.jpg)
+
+![Pings por IP a partir da g3-pc4-vm2 (4)](imagens/g3-pc4-vm2_ping_ip_4.jpg)
+
+![Pings por IP a partir da g3-pc4-vm2 (5)](imagens/g3-pc4-vm2_ping_ip_5.jpg)
+
+![Pings por IP a partir da g3-pc2-vm1 (1)](imagens/g3-pc2-vm1_ping_ip_1.jpg)
+
+![Pings por IP a partir da g3-pc2-vm1 (2)](imagens/g3-pc2-vm1_ping_ip_2.jpg)
+
+![Pings por IP a partir da g3-pc2-vm1 (3)](imagens/g3-pc2-vm1_ping_ip_3.jpg)
+
+![Pings por IP a partir da g3-pc2-vm1 (4)](imagens/g3-pc2-vm1_ping_ip_4.jpg)
+
+![Pings por IP a partir da g3-pc2-vm2 (1)](imagens/g3-pc2-vm2_ping_ip_1.jpg)
+
+![Pings por IP a partir da g3-pc2-vm2 (2)](imagens/g3-pc2-vm2_ping_ip_2.jpg)
+
+![Pings por IP a partir da g3-pc2-vm2 (3)](imagens/g3-pc2-vm2_ping_ip_3.jpg)
+
+![Pings por IP a partir da g3-pc2-vm2 (4)](imagens/g3-pc2-vm2_ping_ip_4.jpg)
+
+![Pings por IP a partir da g3-pc3-vm1 (1)](imagens/g3-pc3-vm1_ping_ip_1.jpg)
+
+![Pings por IP a partir da g3-pc3-vm1 (2)](imagens/g3-pc3-vm1_ping_ip_2.jpg)
+
+![Pings por IP a partir da g3-pc3-vm1 (3)](imagens/g3-pc3-vm1_ping_ip_3.jpg)
+
+![Pings por IP a partir da g3-pc3-vm1 (4)](imagens/g3-pc3-vm1_ping_ip_4.jpg)
+
+![Pings por IP a partir da g3-pc3-vm1 (5)](imagens/g3-pc3-vm1_ping_ip_5.jpg)
+
+![Pings por IP a partir da g3-pc3-vm1 (6)](imagens/g3-pc3-vm1_ping_ip_6.jpg)
+
+![Pings por IP a partir da g3-pc3-vm1 (7)](imagens/g3-pc3-vm1_ping_ip_7.jpg)
+
+![Pings por IP a partir da g3-pc3-vm2 (1)](imagens/g3-pc3-vm2_ping_ip_1.jpg)
+
+![Pings por IP a partir da g3-pc3-vm2 (2)](imagens/g3-pc3-vm2_ping_ip_2.jpg)
+
+![Pings por IP a partir da g3-pc3-vm2 (3)](imagens/g3-pc3-vm2_ping_ip_3.jpg)
+
+### Fase 2 — ping por apelido e por FQDN entre os PCs
+
+Da `g3-pc3-vm1` (PC3), com o usuário `luan.honorio`, para as VMs do PC1 e do PC2, usando `ping -c 3`:
+
+| Destino | Apelido | FQDN | IP resolvido |
+|:--|:--:|:--:|:--|
+| g3-pc1-vm1 | 3 / 3, 0% | 3 / 3, 0% | 192.168.26.49 |
+| g3-pc1-vm2 | 3 / 3, 0% | 3 / 3, 0% | 192.168.26.50 |
+| g3-pc2-vm1 | 3 / 3, 0% | 3 / 3, 0% | 192.168.26.51 |
+| g3-pc2-vm2 | 3 / 3, 0% | 3 / 3, 0% | 192.168.26.52 |
+
+```
+luan.honorio@g3-pc3-vm1:~$ ping -c 3 g3-pc1-vm1
+PING g3-pc1-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.49) 56(84) bytes of data.
+64 bytes from g3-pc1-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.49): icmp_seq=1 ttl=64 time=1.07 ms
+64 bytes from g3-pc1-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.49): icmp_seq=2 ttl=64 time=1.18 ms
+64 bytes from g3-pc1-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.49): icmp_seq=3 ttl=64 time=1.77 ms
+
+--- g3-pc1-vm1.grupo3.bsi-26-2.maceio.lab ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+
+luan.honorio@g3-pc3-vm1:~$ ping -c 3 g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab
+PING g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51) 56(84) bytes of data.
+64 bytes from g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51): icmp_seq=1 ttl=64
+64 bytes from g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51): icmp_seq=2 ttl=64
+64 bytes from g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51): icmp_seq=3 ttl=64
+
+--- g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+```
+
+Com o apelido, o `ping` mostra o FQDN e o IP: o `/etc/hosts` traduz o nome curto para a linha completa `IP FQDN apelido`.
+
+![Ping por apelido a partir da g3-pc3-vm1](imagens/g3-pc3-vm1_ping_apelido.jpg)
+
+![Ping por FQDN a partir da g3-pc3-vm1](imagens/g3-pc3-vm1_ping_fqdn.jpg)
+
 ## 2. SSH com o usuário de cada integrante
 
 ### Fase 1 — Luan (g3-pc1-vm1 → g3-pc3-vm1)
