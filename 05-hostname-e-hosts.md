@@ -29,8 +29,6 @@ Ubuntu 26.04 LTS g3-pc1-vm1.grupo3.bsi-26-2.maceio.lab tty1
 g3-pc1-vm1 login:
 ```
 
-![Tela de login da g3-pc1-vm1](imagens/g3-pc1-vm1_login.jpg)
-
 ## 2. /etc/hosts
 
 Como a rede do grupo não tem servidor DNS, a resolução de nomes é local. O `/etc/hosts` das 8 VMs tem uma linha por máquina no formato `IP  FQDN  apelido` ([configs/hosts](configs/hosts)).
@@ -80,4 +78,6 @@ getent hosts g3-pc4-vm2.grupo3.bsi-26-2.maceio.lab
 
 Na própria VM, o nome dela resolve para `127.0.1.1`; nas outras, para o IP da tabela.
 
-![/etc/hosts da g3-pc4-vm1](imagens/g3-pc4-vm1_hosts.jpg)
+![Rede e /etc/hosts: G3-PC1-VM1, G3-PC1-VM2, G3-PC2-VM1 e G3-PC2-VM2](imagens/rede_hosts_pc1_pc2.png)
+
+![Rede e /etc/hosts: G3-PC3-VM1, G3-PC3-VM2, G3-PC4-VM1 e G3-PC4-VM2](imagens/rede_hosts_pc3_pc4.png)

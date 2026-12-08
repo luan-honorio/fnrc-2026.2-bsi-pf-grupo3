@@ -50,14 +50,12 @@ antonio.victor:x:1009:1009::/home/antonio.victor:/bin/bash
 
 Cada linha mostra usuário, UID, GID, diretório pessoal e shell: os 4 têm `/home/<usuário>` e `/bin/bash`, como pede o enunciado. Como as VMs nasceram da mesma base, os UIDs são iguais em todas.
 
-![getent passwd na g3-pc1-vm2](imagens/g3-pc1-vm2_getent_passwd.jpg)
+![getent passwd na g3-pc3-vm2](imagens/g3-pc3-vm2_usuarios.png)
 
 Saída de `ls /home`:
 
 ```
 administrador  amanda.cauponi  antonio.victor  luan.honorio  lucas.honorio
 ```
-
-![Usuários criados na VM base](imagens/g3-pc4-vm1_usuarios.jpg)
 
 O script de validação também confere, em cada VM, se cada usuário existe, se tem diretório em `/home` e se o shell é `/bin/bash` (seção 4 da saída).

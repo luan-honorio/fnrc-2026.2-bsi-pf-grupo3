@@ -15,21 +15,9 @@ No modo Bridge, a placa virtual da VM fica ligada à placa física do PC, e a VM
 
 As 8 VMs abaixo estão com o Adaptador 1 em **Placa em modo Bridge**, ligado à placa cabeada Realtek, com MAC próprio:
 
-![G3-PC1-VM1 em Bridge](imagens/pc1_virtualbox_bridge_vm1.jpg)
+![VirtualBox: G3-PC1-VM1, G3-PC1-VM2, G3-PC2-VM1 e G3-PC2-VM2 em Bridge](imagens/virtualbox_bridge_pc1_pc2.png)
 
-![G3-PC1-VM2 em Bridge](imagens/pc1_virtualbox_bridge_vm2.jpg)
-
-![G3-PC2-VM1 em Bridge](imagens/pc2_virtualbox_bridge_vm1.jpg)
-
-![G3-PC2-VM2 em Bridge](imagens/pc2_virtualbox_bridge_vm2.jpg)
-
-![G3-PC3-VM1 em Bridge](imagens/pc3_virtualbox_bridge_vm1.jpg)
-
-![G3-PC3-VM2 em Bridge](imagens/pc3_virtualbox_bridge_vm2.jpg)
-
-![G3-PC4-VM1 em Bridge](imagens/pc4_virtualbox_bridge_vm1.jpg)
-
-![G3-PC4-VM2 em Bridge](imagens/pc4_virtualbox_bridge_vm2.jpg)
+![VirtualBox: G3-PC3-VM1, G3-PC3-VM2, G3-PC4-VM1 e G3-PC4-VM2 em Bridge](imagens/virtualbox_bridge_pc3_pc4.png)
 
 ## 2. Arquivo Netplan
 
@@ -63,10 +51,6 @@ Em cada VM muda só o endereço. Os 8 arquivos estão em [configs/netplan/](conf
 | g3-pc3-vm2 | 192.168.26.54/28 |
 | g3-pc4-vm1 | 192.168.26.55/28 |
 | g3-pc4-vm2 | 192.168.26.56/28 |
-
-Arquivo editado na VM base (`g3-pc4-vm1`, IP .55):
-
-![Netplan da g3-pc4-vm1](imagens/g3-pc4-vm1_netplan.jpg)
 
 Nas VMs clonadas, o endereço foi trocado a partir do da base (`.55`), por exemplo na `g3-pc1-vm1`:
 
@@ -102,10 +86,7 @@ administrador@g3-pc1-vm2:~$ ip route
 
 Existe só a rota da própria sub-rede, criada automaticamente pelo kernel a partir do IP e da máscara. Não há linha `default`: sem gateway, a VM alcança apenas os endereços de 192.168.26.48 a .63.
 
-![ip route na g3-pc1-vm2](imagens/g3-pc1-vm2_ip_route.jpg)
+![Rede e /etc/hosts: G3-PC1-VM1, G3-PC1-VM2, G3-PC2-VM1 e G3-PC2-VM2](imagens/rede_hosts_pc1_pc2.png)
 
-![IP e /etc/hosts da g3-pc1-vm1](imagens/g3-pc1-vm1_ip_addr.jpg)
+![Rede e /etc/hosts: G3-PC3-VM1, G3-PC3-VM2, G3-PC4-VM1 e G3-PC4-VM2](imagens/rede_hosts_pc3_pc4.png)
 
-![IP da g3-pc2-vm2 (192.168.26.52)](imagens/g3-pc2-vm2_ip_addr.jpg)
-
-![IP da g3-pc3-vm1 (192.168.26.53)](imagens/g3-pc3-vm1_ip_addr.jpg)

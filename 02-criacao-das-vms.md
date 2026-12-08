@@ -15,7 +15,7 @@
 
 > O enunciado sugere Ubuntu Server 22.04 LTS e disco de 32 GB. A VM base do grupo usa Ubuntu Server 26.04 LTS com disco de 15 GB; os comandos do projeto (Netplan, `hostnamectl`, OpenSSH) funcionam da mesma forma.
 
-![VirtualBox com as 8 VMs do grupo](imagens/pc4_virtualbox_vms.jpg)
+![VirtualBox com as 8 VMs do grupo em execução](imagens/virtualbox_8_vms.png)
 
 ## 2. Estratégia: VM base + clonagem
 
@@ -66,8 +66,6 @@ Endereços MAC do Adaptador 1 de cada VM (todos diferentes):
 | G3-PC4-VM1 | 08:00:27:64:B4:FC |
 | G3-PC4-VM2 | 08:00:27:32:A0:34 |
 
-![Geração de novo MAC no Adaptador 1](imagens/pc4_virtualbox_mac.jpg)
-
 ## 4. Identidade própria de cada VM
 
 Ligada cada VM, foram feitos o hostname, a linha `127.0.1.1` do `/etc/hosts` e o IP do Netplan (ver arquivos 04 e 05), além das chaves SSH novas:
@@ -79,14 +77,6 @@ sudo reboot
 ```
 
 O `machine-id` foi zerado na base; cada VM gera o seu no primeiro boot. Conferência: `cat /etc/machine-id` mostra um valor diferente em cada VM.
-
-Recriação das chaves SSH e conferência na `g3-pc4-vm1`:
-
-![Chaves SSH, hostname, IP e serviço SSH na g3-pc4-vm1](imagens/g3-pc4-vm1_ip_ssh.jpg)
-
-Comandos aplicados na `g3-pc3-vm1`:
-
-![Configuração da g3-pc3-vm1](imagens/g3-pc3-vm1_config.jpg)
 
 ## 5. Recriação das VMs do PC4
 
@@ -110,17 +100,7 @@ sudo reboot
 
 Na `G3-PC4-VM2`, os mesmos comandos com `pc4-vm2` e `192.168.26.56`.
 
-![Recriação da g3-pc4-vm1](imagens/g3-pc4-vm1_recriacao.jpg)
-
-![Conferência da g3-pc4-vm1](imagens/g3-pc4-vm1_recriacao_conferencia.jpg)
-
-![IP e SSH da g3-pc4-vm1](imagens/g3-pc4-vm1_ip_addr.jpg)
-
-![Recriação da g3-pc4-vm2](imagens/g3-pc4-vm2_recriacao.jpg)
-
-![Conferência da g3-pc4-vm2](imagens/g3-pc4-vm2_recriacao_conferencia.jpg)
-
-![IP e SSH da g3-pc4-vm2](imagens/g3-pc4-vm2_ip_addr.jpg)
+![Rede e /etc/hosts: G3-PC3-VM1, G3-PC3-VM2, G3-PC4-VM1 e G3-PC4-VM2](imagens/rede_hosts_pc3_pc4.png)
 
 ## 6. Distribuição nos PCs
 

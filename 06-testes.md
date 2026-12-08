@@ -22,8 +22,6 @@ rtt min/avg/max/mdev = 0.816/1.372/1.928/0.556 ms
 
 O apelido `g3-pc4-vm2` foi resolvido pelo `/etc/hosts` para o FQDN e para o IP `192.168.26.56`, sem perda de pacotes.
 
-![Ping e SSH a partir da g3-pc1-vm1](imagens/g3-pc1-vm1_ping_ssh.jpg)
-
 ### Fase 2 — entre PCs diferentes (IP, apelido e FQDN)
 
 Da `g3-pc1-vm1` (PC1) para a `g3-pc3-vm1` (outro computador):
@@ -62,7 +60,7 @@ rtt min/avg/max/mdev = 0.922/1.375/1.783/0.353 ms
 
 Os três testes (IP, apelido e FQDN) chegaram ao mesmo destino, `192.168.26.53`, com 0% de perda. O tempo de 1 a 2 ms é compatível com uma rede local passando pelo switch do laboratório, e o `ttl=64` mostra que não houve roteador no caminho (mesma sub-rede, sem gateway).
 
-![Ping por IP, apelido e FQDN entre PCs](imagens/g3-pc1-vm1_ping_entre_pcs.jpg)
+![Ping por IP para as 8 VMs, por apelido e por FQDN a partir da g3-pc1-vm1](imagens/g3-pc1-vm1_ping_ip_apelido_fqdn.png)
 
 ### Fase 2 — do PC4 para o PC2
 
@@ -76,8 +74,6 @@ PING g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51) 56(84) bytes of data.
 --- g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss, time 2002ms
 ```
-
-![Ping do PC4 para o PC2](imagens/g3-pc4-vm2_ping_pc2.jpg)
 
 ### Fase 2 — ping por IP entre os PCs
 
@@ -135,79 +131,9 @@ Pings feitos com os usuários dos integrantes, a partir das 8 VMs (PC1, PC2, PC3
 
 **Nota sobre as perdas de 23% e 40%:** em dois pares (`g3-pc3-vm2` → `g3-pc2-vm1` e `g3-pc3-vm1` → `g3-pc4-vm2`) as respostas só começam no `icmp_seq=7`: os 6 primeiros pacotes se perderam no início e todos os seguintes voltaram (20 de 20 e 9 de 9). A perda ficou concentrada no começo do teste, enquanto a VM de destino ainda respondia ao ARP ou terminava de subir a interface, e não se repetiu ao longo dele. Nos demais pares não houve perda, e o script de validação, rodado depois com todas as VMs estáveis, registrou o ping das 8 VMs para as outras 7 sem falhas.
 
-Nas capturas, o `ip a` e o prompt mostram a VM e o usuário de origem confirma o IP da VM e todas as respostas têm `ttl=64` (mesma sub-rede, sem roteador). A conectividade completa de cada VM com as outras 7 também é verificada pelo script de validação (seção 4), com ping e porta 22, nas 8 VMs.
+Na captura, o prompt mostra a VM e o usuário de origem, e todas as respostas têm `ttl=64` (mesma sub-rede, sem roteador). A conectividade completa de cada VM com as outras 7 também é verificada pelo script de validação (seção 4), com ping e porta 22, nas 8 VMs.
 
-![Pings por IP a partir da g3-pc1-vm1 (1)](imagens/g3-pc1-vm1_ping_ip_1.jpg)
-
-![Pings por IP a partir da g3-pc1-vm1 (2)](imagens/g3-pc1-vm1_ping_ip_2.jpg)
-
-![Pings por IP a partir da g3-pc1-vm1 (3)](imagens/g3-pc1-vm1_ping_ip_3.jpg)
-
-![Pings por IP a partir da g3-pc1-vm1 (4)](imagens/g3-pc1-vm1_ping_ip_4.jpg)
-
-![Pings por IP a partir da g3-pc1-vm2 (1)](imagens/g3-pc1-vm2_ping_ip_1.jpg)
-
-![Pings por IP a partir da g3-pc1-vm2 (2)](imagens/g3-pc1-vm2_ping_ip_2.jpg)
-
-![Pings por IP a partir da g3-pc1-vm2 (3)](imagens/g3-pc1-vm2_ping_ip_3.jpg)
-
-![Pings por IP a partir da g3-pc1-vm2 (4)](imagens/g3-pc1-vm2_ping_ip_4.jpg)
-
-![Pings por IP a partir da g3-pc4-vm1 (1)](imagens/g3-pc4-vm1_ping_ip_1.jpg)
-
-![Pings por IP a partir da g3-pc4-vm1 (2)](imagens/g3-pc4-vm1_ping_ip_2.jpg)
-
-![Pings por IP a partir da g3-pc4-vm1 (3)](imagens/g3-pc4-vm1_ping_ip_3.jpg)
-
-![Pings por IP a partir da g3-pc4-vm1 (4)](imagens/g3-pc4-vm1_ping_ip_4.jpg)
-
-![Pings por IP a partir da g3-pc4-vm1 (5)](imagens/g3-pc4-vm1_ping_ip_5.jpg)
-
-![Pings por IP a partir da g3-pc4-vm2 (1)](imagens/g3-pc4-vm2_ping_ip_1.jpg)
-
-![Pings por IP a partir da g3-pc4-vm2 (2)](imagens/g3-pc4-vm2_ping_ip_2.jpg)
-
-![Pings por IP a partir da g3-pc4-vm2 (3)](imagens/g3-pc4-vm2_ping_ip_3.jpg)
-
-![Pings por IP a partir da g3-pc4-vm2 (4)](imagens/g3-pc4-vm2_ping_ip_4.jpg)
-
-![Pings por IP a partir da g3-pc4-vm2 (5)](imagens/g3-pc4-vm2_ping_ip_5.jpg)
-
-![Pings por IP a partir da g3-pc2-vm1 (1)](imagens/g3-pc2-vm1_ping_ip_1.jpg)
-
-![Pings por IP a partir da g3-pc2-vm1 (2)](imagens/g3-pc2-vm1_ping_ip_2.jpg)
-
-![Pings por IP a partir da g3-pc2-vm1 (3)](imagens/g3-pc2-vm1_ping_ip_3.jpg)
-
-![Pings por IP a partir da g3-pc2-vm1 (4)](imagens/g3-pc2-vm1_ping_ip_4.jpg)
-
-![Pings por IP a partir da g3-pc2-vm2 (1)](imagens/g3-pc2-vm2_ping_ip_1.jpg)
-
-![Pings por IP a partir da g3-pc2-vm2 (2)](imagens/g3-pc2-vm2_ping_ip_2.jpg)
-
-![Pings por IP a partir da g3-pc2-vm2 (3)](imagens/g3-pc2-vm2_ping_ip_3.jpg)
-
-![Pings por IP a partir da g3-pc2-vm2 (4)](imagens/g3-pc2-vm2_ping_ip_4.jpg)
-
-![Pings por IP a partir da g3-pc3-vm1 (1)](imagens/g3-pc3-vm1_ping_ip_1.jpg)
-
-![Pings por IP a partir da g3-pc3-vm1 (2)](imagens/g3-pc3-vm1_ping_ip_2.jpg)
-
-![Pings por IP a partir da g3-pc3-vm1 (3)](imagens/g3-pc3-vm1_ping_ip_3.jpg)
-
-![Pings por IP a partir da g3-pc3-vm1 (4)](imagens/g3-pc3-vm1_ping_ip_4.jpg)
-
-![Pings por IP a partir da g3-pc3-vm1 (5)](imagens/g3-pc3-vm1_ping_ip_5.jpg)
-
-![Pings por IP a partir da g3-pc3-vm1 (6)](imagens/g3-pc3-vm1_ping_ip_6.jpg)
-
-![Pings por IP a partir da g3-pc3-vm1 (7)](imagens/g3-pc3-vm1_ping_ip_7.jpg)
-
-![Pings por IP a partir da g3-pc3-vm2 (1)](imagens/g3-pc3-vm2_ping_ip_1.jpg)
-
-![Pings por IP a partir da g3-pc3-vm2 (2)](imagens/g3-pc3-vm2_ping_ip_2.jpg)
-
-![Pings por IP a partir da g3-pc3-vm2 (3)](imagens/g3-pc3-vm2_ping_ip_3.jpg)
+![Ping por IP para as 8 VMs, por apelido e por FQDN a partir da g3-pc1-vm1](imagens/g3-pc1-vm1_ping_ip_apelido_fqdn.png)
 
 ### Fase 2 — ping por apelido e por FQDN entre os PCs
 
@@ -242,10 +168,6 @@ PING g3-pc2-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.51) 56(84) bytes of data.
 
 Com o apelido, o `ping` mostra o FQDN e o IP: o `/etc/hosts` traduz o nome curto para a linha completa `IP FQDN apelido`.
 
-![Ping por apelido a partir da g3-pc3-vm1](imagens/g3-pc3-vm1_ping_apelido.jpg)
-
-![Ping por FQDN a partir da g3-pc3-vm1](imagens/g3-pc3-vm1_ping_fqdn.jpg)
-
 ## 2. SSH com o usuário de cada integrante
 
 ### Fase 1 — Luan (g3-pc1-vm1 → g3-pc3-vm1)
@@ -276,7 +198,7 @@ Connection to g3-pc3-vm1 closed.
 - No `w`, a linha `pts/0` é a sessão SSH, vinda de `192.168.26.49` (`g3-pc1-vm1`). A linha `tty1` é o login local no console da VM.
 - A pergunta `yes/no` aparece só no primeiro acesso: o cliente guarda a chave do servidor em `~/.ssh/known_hosts`.
 
-![hostname e w na sessão SSH](imagens/g3-pc1-vm1_ssh_w.jpg)
+![SSH com usuários diferentes entre VMs de PCs diferentes](imagens/ssh_por_usuario.png)
 
 ### Fase 1 — Antônio (g3-pc1-vm1 → g3-pc2-vm2)
 
@@ -291,8 +213,6 @@ Welcome to Ubuntu 26.04 LTS (GNU/Linux 7.0.0-14-generic x86_64)
 ...
 antonio.victor@g3-pc2-vm2:~$
 ```
-
-![SSH do antonio.victor para a g3-pc2-vm2](imagens/g3-pc1-vm1_ssh_antonio.jpg)
 
 ### Fase 2 — entre PCs diferentes
 
@@ -324,14 +244,6 @@ luan.honorio@g3-pc2-vm1:~$ exit
 
 Durante este teste, o hostname da `g3-pc2-vm1` estava com erro de digitação (`bsi-26-02`). Ele foi corrigido com `hostnamectl`, usando o nome da linha `127.0.1.1` do `/etc/hosts`, e o acesso foi refeito.
 
-![SSH do luan.honorio](imagens/g3-pc1-vm1_ssh_luan.jpg)
-
-![SSH do lucas.honorio](imagens/g3-pc1-vm1_ssh_lucas.jpg)
-
-![SSH da amanda.cauponi](imagens/g3-pc1-vm1_ssh_amanda.jpg)
-
-![SSH do antonio.victor, do PC4 para o PC2](imagens/g3-pc4-vm2_ssh_antonio.jpg)
-
 ## 3. Resolução de nomes
 
 Na `g3-pc1-vm1`, consultando a `g3-pc3-vm2` pelo apelido e pelo FQDN:
@@ -345,8 +257,6 @@ administrador@g3-pc1-vm1:~$ getent hosts g3-pc3-vm2.grupo3.bsi-26-2.maceio.lab
 
 Os dois nomes resolvem para `192.168.26.54` sem servidor DNS: o `getent` consulta o `/etc/hosts` local, na mesma ordem de busca usada pelo `ping` e pelo `ssh`. O script de validação repete essa verificação para os 8 apelidos e os 8 FQDN em cada VM.
 
-![getent hosts na g3-pc1-vm1](imagens/g3-pc1-vm1_getent.jpg)
-
 ## 4. Script de validação
 
 Seção de configuração do script, igual nas 8 VMs:
@@ -358,8 +268,6 @@ USUARIOS=( "luan.honorio" "lucas.honorio" "amanda.cauponi" "antonio.victor" )
 ADMIN="administrador"
 IFACE="enp0s3"
 ```
-
-![Configuração do validacao-pf.sh](imagens/g3-pc4-vm1_validacao_config.jpg)
 
 Execução em cada VM:
 
@@ -379,8 +287,6 @@ RESUMO - g3-pc4-vm1.grupo3.bsi-26-2.maceio.lab (192.168.26.55)
 
 As 14 falhas foram todas da seção 6 (ping e porta 22 para as outras 7 VMs, que ainda não existiam). Rede, hostname, `/etc/hosts`, usuários e SSH passaram.
 
-![Pré-teste da VM base](imagens/g3-pc4-vm1_preteste.jpg)
-
 ### Teste parcial (6 VMs, sem o PC4)
 
 Com as VMs dos PC1, PC2 e PC3 ligadas e o PC4 ausente. As 4 falhas de cada VM são o ping e a porta 22 da `g3-pc4-vm1` e da `g3-pc4-vm2`, que estavam desligadas. Todas as outras verificações (rede, Netplan, hostname, `/etc/hosts`, resolução de nomes, usuários, SSH e conectividade com as VMs ligadas) passaram.
@@ -393,18 +299,6 @@ Com as VMs dos PC1, PC2 e PC3 ligadas e o PC4 ausente. As 4 falhas de cada VM s�
 | g3-pc2-vm2 | 60 | 4 | 0 | falhas só do PC4 |
 | g3-pc3-vm1 | 60 | 4 | 0 | falhas só do PC4 |
 | g3-pc3-vm2 | 60 | 4 | 0 | falhas só do PC4 (hostname corrigido antes desta execução) |
-
-![Validação parcial g3-pc1-vm1](imagens/g3-pc1-vm1_validacao_parcial.jpg)
-
-![Validação parcial g3-pc1-vm2](imagens/g3-pc1-vm2_validacao_parcial.jpg)
-
-![Validação parcial g3-pc2-vm1](imagens/g3-pc2-vm1_validacao_parcial.jpg)
-
-![Validação parcial g3-pc2-vm2](imagens/g3-pc2-vm2_validacao_parcial.jpg)
-
-![Validação parcial g3-pc3-vm1](imagens/g3-pc3-vm1_validacao_parcial.jpg)
-
-![Validação parcial g3-pc3-vm2](imagens/g3-pc3-vm2_validacao_parcial.jpg)
 
 ### Resultado final (8 VMs ligadas nos 4 PCs)
 
@@ -423,18 +317,7 @@ Com as 8 VMs ligadas, 2 em cada PC, todas em Placa em Ponte na placa cabeada, o 
 
 Resultado em todas: **"VM configurada corretamente"**.
 
-![Validação final g3-pc1-vm1](imagens/g3-pc1-vm1_validacao_final.jpg)
+![Validação final: G3-PC1-VM1, G3-PC1-VM2, G3-PC2-VM1 e G3-PC2-VM2](imagens/validacao_final_pc1_pc2.png)
 
-![Validação final g3-pc1-vm2](imagens/g3-pc1-vm2_validacao_final.jpg)
+![Validação final: G3-PC3-VM1, G3-PC3-VM2, G3-PC4-VM1 e G3-PC4-VM2](imagens/validacao_final_pc3_pc4.png)
 
-![Validação final g3-pc2-vm1](imagens/g3-pc2-vm1_validacao_final.jpg)
-
-![Validação final g3-pc2-vm2](imagens/g3-pc2-vm2_validacao_final.jpg)
-
-![Validação final g3-pc3-vm1](imagens/g3-pc3-vm1_validacao_final.jpg)
-
-![Validação final g3-pc3-vm2](imagens/g3-pc3-vm2_validacao_final.jpg)
-
-![Validação final g3-pc4-vm1](imagens/g3-pc4-vm1_validacao_final.jpg)
-
-![Validação final g3-pc4-vm2](imagens/g3-pc4-vm2_validacao_final.jpg)
